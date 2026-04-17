@@ -283,4 +283,4 @@ A single user demoing for an interview will never leave the free tier.
 
 ## License
 
-MIT — do what you want.
+MIT
