@@ -57,6 +57,27 @@ Additional Cloudflare primitives used: **Cron Triggers**, **Vectorize**, **KV**,
 
    Chat flow:  user msg → DO history + Vectorize RAG → Llama 3.3 → reply (+ cited sources)
 ```
+## Origin & Motivation
+
+This project is a reimagining of a personal project I had previously built and
+deployed on Vercel — a 24-hour global news aggregator called NewsGlobe. The
+original was a passive reader with no conversational interface and no Cloudflare
+infrastructure.
+
+For this assignment I rebuilt it from scratch on Cloudflare's stack, which meant:
+- Replacing the hosting and backend with a single Cloudflare Worker + static assets
+- Replacing the ingestion pipeline with a durable Cloudflare Workflow
+- Adding the chat interface and RAG layer (the original had neither)
+- Adding per-session memory via Durable Objects
+- Adding semantic search via Vectorize
+
+The original project is live at https://24-h-global-news-digest.vercel.app/ if you
+want to compare. The Cloudflare version is meaningfully different — the chat, the
+RAG, the durable ingestion pipeline, and the Cloudflare-native infrastructure are
+all new. The concept (global news digest) and the visual aesthetic are carried over
+intentionally.
+
+---
 
 ### Why this shape
 
