@@ -16,8 +16,5 @@
 		"@cloudflare/workers-types": "^4.20250927.0",
 		"typescript": "^5.5.0",
 		"wrangler": "^4.0.0"
-	},
-	"dependencies": {
-		"fast-xml-parser": "^4.5.0"
 	}
 }
