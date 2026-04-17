@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>NewsGlobe — AI-Powered Global News Digest</title>
+		<meta name="description" content="A 24-hour global news digest you can chat with. Built on Cloudflare Workers AI." />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Inter:wght@400;500;600&display=swap"
+			rel="stylesheet"
+		/>
+		<link rel="stylesheet" href="/style.css" />
+	</head>
+	<body>
+		<header class="masthead">
+			<div class="masthead-top">
+				<span class="edition" id="edition-date">Loading edition…</span>
+				<span class="dot">●</span>
+				<span class="tag">AI-Generated Digest</span>
+				<span class="dot">●</span>
+				<span class="tag">Cloudflare Workers AI</span>
+			</div>
+			<h1 class="wordmark">N E W S G L O B E</h1>
+			<p class="tagline">A 24-Hour Global News Digest You Can Talk To</p>
+		</header>
+
+		<main class="layout">
+			<section class="feed" aria-label="News digest feed">
+				<div class="section-head">
+					<h2>The Digest</h2>
+					<div class="controls">
+						<select id="country-filter" aria-label="Filter by country">
+							<option value="">All countries</option>
+						</select>
+						<button id="refresh-btn" class="ghost-btn" type="button">↻ Refresh</button>
+					</div>
+				</div>
+				<div id="feed-list" class="feed-list" role="list">
+					<div class="loading">Loading the latest digest…</div>
+				</div>
+				<div class="feed-footer">
+					<button id="ingest-btn" class="ghost-btn" type="button">
+						Trigger fresh ingestion
+					</button>
+					<span id="ingest-status" class="status-text"></span>
+				</div>
+			</section>
+
+			<aside class="chat" aria-label="Chat with the digest">
+				<div class="section-head">
+					<h2>Ask the Digest</h2>
+					<button id="reset-chat" class="ghost-btn" type="button">Reset</button>
+				</div>
+				<div id="chat-messages" class="chat-messages" role="log" aria-live="polite">
+					<div class="msg assistant welcome">
+						<p>
+							Ask me about anything in today's digest — events, countries, themes. I'll pull from the
+							summaries and cite my sources.
+						</p>
+						<p class="suggest">
+							Try:
+							<button class="suggestion" type="button">What's happening in Japan?</button>
+							<button class="suggestion" type="button">Summarize the top 3 stories.</button>
+						</p>
+					</div>
+				</div>
+				<form id="chat-form" class="chat-form">
+					<textarea
+						id="chat-input"
+						placeholder="Ask about today's news…"
+						rows="2"
+						maxlength="2000"
+						required
+					></textarea>
+					<button type="submit" id="send-btn">Send</button>
+				</form>
+			</aside>
+		</main>
+
+		<footer class="colophon">
+			<p>
+				Built on Cloudflare Workers AI (Llama 3.3), Workflows, Durable Objects, Vectorize, and KV.
+				Content is AI-generated — verify important claims with original sources.
+			</p>
+		</footer>
+
+		<script src="/app.js"></script>
+	</body>
+</html>

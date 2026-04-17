@@ -1,0 +1,70 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "cf-ai-newsglobe",
+	"main": "src/index.ts",
+	"compatibility_date": "2025-10-01",
+	"compatibility_flags": ["nodejs_compat"],
+
+	// Static frontend served from ./public — this is the "Pages" part.
+	// Workers with assets replaces the older Pages + Worker split.
+	"assets": {
+		"directory": "./public",
+		"binding": "ASSETS",
+		"not_found_handling": "single-page-application"
+	},
+
+	// Workers AI — gives us Llama 3.3 70B + embedding models via this.env.AI
+	"ai": {
+		"binding": "AI"
+	},
+
+	// Durable Object — per-session chat memory
+	"durable_objects": {
+		"bindings": [
+			{
+				"name": "CHAT_SESSION",
+				"class_name": "ChatSession"
+			}
+		]
+	},
+	"migrations": [
+		{
+			"tag": "v1",
+			"new_sqlite_classes": ["ChatSession"]
+		}
+	],
+
+	// Workflow — durable multi-step news ingestion pipeline
+	"workflows": [
+		{
+			"name": "news-ingestion",
+			"binding": "NEWS_INGESTION",
+			"class_name": "NewsIngestionWorkflow"
+		}
+	],
+
+	// KV — cache of finished digest items (fast reads for the feed)
+	"kv_namespaces": [
+		{
+			"binding": "DIGEST_KV",
+			"id": "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
+		}
+	],
+
+	// Vectorize — semantic search index over summaries (RAG for the chat)
+	"vectorize": [
+		{
+			"binding": "NEWS_INDEX",
+			"index_name": "newsglobe-summaries"
+		}
+	],
+
+	// Cron — runs the ingestion workflow every 6 hours
+	"triggers": {
+		"crons": ["0 */6 * * *"]
+	},
+
+	"observability": {
+		"enabled": true
+	}
+}

@@ -1,0 +1,23 @@
+{
+	"name": "cf-ai-newsglobe",
+	"version": "1.0.0",
+	"description": "AI-powered global news digest and chat — built on Cloudflare Workers, Workflows, Durable Objects, Workers AI, and Vectorize.",
+	"private": true,
+	"scripts": {
+		"dev": "wrangler dev",
+		"deploy": "wrangler deploy",
+		"types": "wrangler types",
+		"tail": "wrangler tail",
+		"ingest": "wrangler workflows trigger news-ingestion",
+		"kv:create": "wrangler kv namespace create DIGEST_KV",
+		"vectorize:create": "wrangler vectorize create newsglobe-summaries --dimensions=768 --metric=cosine"
+	},
+	"devDependencies": {
+		"@cloudflare/workers-types": "^4.20250927.0",
+		"typescript": "^5.5.0",
+		"wrangler": "^4.0.0"
+	},
+	"dependencies": {
+		"fast-xml-parser": "^4.5.0"
+	}
+}
